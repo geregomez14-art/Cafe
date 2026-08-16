@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUESTA· — Club de café de especialidad a domicilio</title>
+<meta name="description" content="Café de especialidad en grano, tostado cada lunes y en tu puerta en 24h. Suscripción sin permanencia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+:root{
+  --crema:#F4ECDD; --papel:#FBF6EC; --arena:#E9DCC3; --linea:#D9C9AA;
+  --tinta:#241A11; --tinta2:#5A462F; --tinta-suave:#7a6a55;
+  --ambar:#C1521E; --ambar-d:#A33F12;
+  --verde:#2E4632; --verde-d:#223626;
+  --berry:#8C3B4A;
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--ambar);color:#FFF3E4}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(18px,4vw,42px)}
+.mono{font-family:var(--mono)}
+h1,h2,h3{font-family:var(--serif);font-weight:560;line-height:1.02;letter-spacing:-.015em}
+section{position:relative}
+
+/* grain overlay */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:120;opacity:.06;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* kicker */
+.kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ambar)}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  border:1.5px solid var(--tinta);transition:transform .25s,box-shadow .25s,background .25s,color .25s;background:transparent;color:var(--tinta)}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--ambar);border-color:var(--ambar);color:#FFF3E4}
+.btn-solid:hover{background:var(--ambar-d);border-color:var(--ambar-d);box-shadow:0 12px 28px -10px rgba(193,82,30,.55)}
+.btn-ghost:hover{background:var(--tinta);color:var(--crema)}
+.btn-cream{background:var(--crema);border-color:var(--crema);color:var(--tinta)}
+.btn-cream:hover{background:#fff;border-color:#fff}
+
+/* section head */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:clamp(34px,5vw,58px)}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.5rem);max-width:640px}
+.sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--tinta-suave);letter-spacing:.15em;display:block;margin-bottom:14px}
+.sec-note{max-width:300px;font-size:15px;color:var(--tinta2);text-align:right}
+
+/* ============ TICKER TOP ============ */
+.tick-top{background:var(--tinta);color:#E8D9BF;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;overflow:hidden;padding:8px 0}
+.mq{display:flex;width:max-content;animation:marq 32s linear infinite}
+.mq:hover{animation-play-state:paused}
+.mq > span{display:flex;gap:0;white-space:nowrap}
+.mq i{font-style:normal;margin:0 22px;color:var(--ambar)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:90;background:rgba(244,236,221,.92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--linea);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 30px -18px rgba(36,26,17,.45)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{font-family:var(--serif);font-size:27px;font-weight:640;letter-spacing:-.02em}
+.brand em{font-style:italic;color:var(--ambar)}
+.nav-links{display:flex;gap:30px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{position:relative;padding:4px 0;color:var(--tinta2)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--ambar);transition:width .3s}
+.nav-links a:hover{color:var(--tinta)}.nav-links a:hover::after{width:100%}
+.cart-btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--crema);border:none;border-radius:999px;padding:11px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.14em}
+.cart-badge{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--ambar);color:#fff;font-weight:600;font-size:11px}
+.cart-badge.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.45)}}
+
+/* ============ HERO ============ */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,100px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.hero-kicker{margin-bottom:26px}
+.hero h1{font-size:clamp(2.7rem,6.3vw,5.1rem)}
+.hline{display:block;overflow:hidden}
+.hline > span{display:block;transform:translateY(112%);animation:rise 1s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:var(--d)}
+@keyframes rise{to{transform:translateY(0)}}
+.hero h1 em{font-style:italic;color:var(--ambar)}
+.hero-sub{margin:26px 0 34px;max-width:460px;font-size:17.5px;color:var(--tinta2)}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hero-data{display:flex;gap:0;margin-top:44px;border-top:1.5px solid var(--linea);flex-wrap:wrap}
+.hero-data div{padding:16px 26px 0 0;margin-right:26px;border-right:1.5px solid var(--linea);font-family:var(--mono)}
+.hero-data div:last-child{border:none}
+.hero-data b{display:block;font-size:22px;font-weight:600}
+.hero-data span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
+
+/* hero visual: coffee bag label */
+.hero-visual{position:relative;display:flex;justify-content:center}
+.bag{position:relative;width:min(380px,100%);background:var(--papel);border:1.5px solid var(--tinta);border-radius:16px;padding:22px;
+  box-shadow:0 30px 60px -30px rgba(36,26,17,.5);transform:rotate(2deg);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.bag:hover{transform:rotate(0deg) translateY(-8px);box-shadow:0 44px 80px -34px rgba(36,26,17,.55)}
+.tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);width:110px;height:28px;background:rgba(216,178,120,.55);border:1px solid rgba(0,0,0,.06)}
+.bag-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;margin-bottom:14px}
+.bag-top b{font-family:var(--serif);font-size:19px;letter-spacing:0}
+.bag-img{border-radius:10px;overflow:hidden;aspect-ratio:16/10}
+.bag-img img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,2%)}}
+.bag-name{font-size:34px;font-style:italic;font-weight:600;margin:16px 0 2px}
+.bag-sub{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tinta2);text-transform:uppercase}
+.bag-specs{list-style:none;margin:16px 0;border-top:1.5px dashed var(--linea);padding-top:14px;display:grid;gap:7px}
+.bag-specs li{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px}
+.bag-specs span{color:var(--tinta-suave);letter-spacing:.1em}
+.bag-specs b{font-weight:600}
+.bag-foot{display:flex;align-items:center;gap:16px;border-top:1.5px solid var(--linea);padding-top:14px}
+.score{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--tinta);display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:14px;flex:none}
+.score small{display:block;font-size:8px;letter-spacing:.15em;color:var(--ambar);text-align:center}
+.barcode{flex:1;height:34px;background:repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 5px,var(--tinta) 5px 6px,transparent 6px 11px)}
+.wt{font-size:12px;color:var(--tinta2)}
+/* rotating circular badge */
+.rotor{position:absolute;top:-30px;right:max(-14px,2%);width:122px;height:122px;background:var(--papel);border:1.5px solid var(--tinta);border-radius:50%;display:grid;place-items:center;z-index:2}
+.rotor svg{width:100%;height:100%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rotor text{font-family:var(--mono);font-size:9.6px;letter-spacing:2.6px;fill:var(--tinta)}
+/* cup with steam */
+.cup{position:absolute;left:-26px;bottom:34px;width:90px;height:90px;border-radius:50%;background:var(--tinta);display:grid;place-items:center;box-shadow:0 16px 34px -14px rgba(36,26,17,.6);z-index:2}
+.st{animation:steam 2.8s ease-in-out infinite;stroke:#E8D9BF;stroke-width:2;fill:none;stroke-linecap:round;opacity:0}
+.st:nth-child(2){animation-delay:.5s}.st:nth-child(3){animation-delay:1.1s}
+@keyframes steam{0%{opacity:0;transform:translateY(5px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-7px)}}
+
+/* ============ BIG MARQUEE DIVIDER ============ */
+.div-marq{border-top:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta);background:var(--arena);padding:20px 0;overflow:hidden}
+.div-marq .mq{animation-duration:40s}
+.div-marq span{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);white-space:nowrap}
+.div-marq em{font-style:italic;color:var(--ambar)}
+.div-marq i{color:var(--tinta);font-style:normal;margin:0 20px;font-size:.8em}
+
+/* ============ CAFÉS (LINEUP) ============ */
+.lineup{padding:clamp(70px,9vw,120px) 0}
+.feat{display:grid;grid-template-columns:.95fr 1.05fr;border:1.5px solid var(--tinta);border-radius:18px;overflow:hidden;background:var(--papel);margin-bottom:26px}
+.feat-img{position:relative;overflow:hidden;min-height:320px}
+.feat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.feat:hover .feat-img img{transform:scale(1.07)}
+.tag{position:absolute;top:16px;left:16px;background:var(--tinta);color:var(--crema);font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:7px 14px;border-radius:999px}
+.feat-body{padding:clamp(24px,3.5vw,46px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.proc{display:inline-flex;width:fit-content;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 13px;border-radius:999px;color:#FFF3E4}
+.proc.washed{background:var(--verde)}.proc.honey{background:var(--ambar)}.proc.natural{background:var(--berry)}
+.feat-body h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}
+.feat-body h3 em{font-style:italic;color:var(--ambar)}
+.spec-row{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--tinta2)}
+.spec-row b{display:block;color:var(--tinta);font-size:13.5px}
+.notes{display:flex;gap:8px;flex-wrap:wrap}
+.note-chip{border:1.5px solid var(--linea);border-radius:999px;padding:6px 14px;font-size:13px;font-style:italic;font-family:var(--serif)}
+.feat-buy{display:flex;align-items:center;gap:20px;margin-top:8px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:30px;font-weight:600}
+.price small{font-family:var(--mono);font-size:11px;color:var(--tinta-suave);letter-spacing:.08em}
+.lots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lot{border:1.5px solid var(--linea);border-radius:16px;overflow:hidden;background:var(--papel);transition:transform .4s,box-shadow .4s,border-color .4s;display:flex;flex-direction:column}
+.lot:hover{transform:translateY(-8px);border-color:var(--tinta);box-shadow:0 26px 46px -26px rgba(36,26,17,.45)}
+.lot-img{aspect-ratio:4/3;overflow:hidden;position:relative}
+.lot-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.lot:hover .lot-img img{transform:scale(1.08)}
+.lot-img .proc{top:12px;left:12px;position:absolute}
+.lot-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.lot-code{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ambar)}
+.lot-body h3{font-size:23px}
+.lot-meta{font-family:var(--mono);font-size:11px;color:var(--tinta-suave);letter-spacing:.06em}
+.lot-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1.5px dashed var(--linea)}
+.lot-foot .price{font-size:22px}
+.add-btn{border:1.5px solid var(--tinta);background:transparent;border-radius:999px;padding:10px 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;transition:all .25s}
+.add-btn:hover{background:var(--ambar);border-color:var(--ambar);color:#FFF3E4;transform:translateY(-2px)}
+
+/* ============ CALCULADORA ============ */
+.calc{background:var(--verde);color:var(--crema);padding:clamp(70px,9vw,120px) 0}
+.calc .kicker{color:#E8B48A}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start;margin-top:44px}
+.calc h2{color:#FBF3E4;font-size:clamp(2rem,4.2vw,3.3rem)}
+.mtd-row{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 36px}
+.mtd{border:1.5px solid rgba(244,236,221,.4);background:transparent;color:#E9DCC3;border-radius:999px;padding:11px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:all .25s}
+.mtd:hover{border-color:#FBF3E4}
+.mtd.is-on{background:var(--ambar);border-color:var(--ambar);color:#fff}
+.grams-block label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#CBBFA5;margin-bottom:14px}
+.grams-block output{font-family:var(--serif);font-size:56px;font-weight:600;color:#FBF3E4;line-height:1}
+.grams-block output small{font-size:20px;font-style:italic;color:#E8B48A}
+input[type=range]{width:100%;margin:18px 0 8px;accent-color:var(--ambar);height:6px;cursor:pointer}
+.range-lbls{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#AAB9A6}
+.calc-tip{margin-top:34px;font-size:14.5px;color:#CBD8C6;border-left:2px solid var(--ambar);padding-left:16px;max-width:380px}
+.calc-out{background:rgba(0,0,0,.22);border:1.5px solid rgba(244,236,221,.22);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.calc-out h3{font-size:14px;font-family:var(--mono);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#E8B48A;margin-bottom:22px}
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out-cell{background:rgba(251,243,228,.06);border:1px solid rgba(244,236,221,.16);border-radius:12px;padding:16px 18px}
+.out-cell span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#AAB9A6;margin-bottom:6px}
+.out-cell b{font-family:var(--serif);font-size:27px;font-weight:600;color:#FBF3E4}
+.out-cell b.tick{animation:tickPop .4s}
+@keyframes tickPop{0%{opacity:.2;transform:translateY(6px)}}
+.out-cell.wide{grid-column:1/-1}
+.fill{height:9px;border-radius:99px;background:rgba(251,243,228,.14);margin-top:12px;overflow:hidden}
+.fill i{display:block;height:100%;background:var(--ambar);width:20%;border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+
+/* ============ CÓMO FUNCIONA ============ */
+.steps{padding:clamp(70px,9vw,120px) 0}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.step{border-top:2px solid var(--tinta);padding-top:24px}
+.step:nth-child(2){transform:translateY(38px)}
+.step:nth-child(3){transform:translateY(76px)}
+.step-num{font-family:var(--serif);font-size:clamp(3.4rem,6vw,5.4rem);font-weight:640;color:transparent;-webkit-text-stroke:1.5px var(--ambar);line-height:1}
+.step h3{font-size:26px;margin:16px 0 10px}
+.step p{color:var(--tinta2);font-size:15.5px}
+.step img{border-radius:12px;margin-top:22px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.step .mono-tag{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border:1.5px solid var(--linea);border-radius:999px;color:var(--tinta2)}
+
+/* ============ PLANES ============ */
+.plans{background:var(--arena);padding:clamp(70px,9vw,120px) 0;border-top:1.5px solid var(--linea)}
+.plans-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:start}
+.opt-group{margin-bottom:36px}
+.opt-group > p{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:14px}
+.opt-row{display:flex;gap:12px;flex-wrap:wrap}
+.opt{border:1.5px solid var(--tinta);background:var(--papel);border-radius:14px;padding:16px 20px;text-align:left;transition:all .25s;min-width:130px}
+.opt b{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+.opt span{font-family:var(--mono);font-size:10.5px;color:var(--tinta-suave);letter-spacing:.06em}
+.opt:hover{transform:translateY(-3px)}
+.opt.is-on{background:var(--tinta);color:var(--crema)}
+.opt.is-on span{color:#C9B99C}
+.save-badge{display:inline-block;background:var(--ambar);color:#fff;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.summary{position:sticky;top:110px;background:var(--tinta);color:var(--crema);border-radius:20px;padding:clamp(26px,3vw,40px);box-shadow:0 40px 70px -40px rgba(36,26,17,.6)}
+.summary .mono-h{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E8B48A;margin-bottom:24px;display:flex;justify-content:space-between}
+.sum-rows{display:grid;gap:0;margin-bottom:24px}
+.sum-rows div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed rgba(244,236,221,.22);font-size:15px}
+.sum-rows span{color:#C9B99C;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.sum-price{display:flex;align-items:baseline;gap:12px;margin:6px 0 4px}
+.sum-price b{font-family:var(--serif);font-size:52px;font-weight:640}
+.sum-price s{color:#9d8d72;font-family:var(--mono);font-size:15px}
+.per-envio{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#C9B99C}
+.per-cup{font-family:var(--serif);font-style:italic;font-size:17px;color:#E8B48A;margin:14px 0 24px}
+.summary .btn{width:100%}
+.sum-foot{margin-top:18px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9d8d72;text-transform:uppercase}
+
+/* ============ EQUIPO (sticky two-col) ============ */
+.gear{padding:clamp(70px,9vw,120px) 0}
+.gear-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.gear-sticky{position:sticky;top:110px}
+.gear-sticky h2{font-size:clamp(2rem,4.4vw,3.4rem);margin:18px 0 20px}
+.gear-sticky p{color:var(--tinta2);max-width:380px}
+.kit{margin-top:30px;border:1.5px solid var(--tinta);border-radius:16px;padding:24px;background:var(--papel);max-width:400px}
+.kit h4{font-family:var(--serif);font-size:22px;font-style:italic}
+.kit .price{margin:10px 0 4px}
+.kit s{font-family:var(--mono);font-size:13px;color:var(--tinta-suave);margin-left:10px}
+.kit .btn{margin-top:16px}
+.prod{display:grid;grid-template-columns:92px 1fr auto;gap:20px;align-items:center;padding:20px 16px;border-top:1.5px solid var(--linea);transition:background .3s;border-radius:12px}
+.prod:last-child{border-bottom:1.5px solid var(--linea)}
+.prod:hover{background:var(--papel)}
+.prod img{width:92px;height:92px;object-fit:cover;border-radius:12px}
+.prod h4{font-family:var(--serif);font-size:19px;font-weight:600}
+.prod p{font-family:var(--mono);font-size:11px;color:var(--tinta-suave);letter-spacing:.06em;margin-top:3px}
+.prod-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.prod-right b{font-family:var(--serif);font-size:20px}
+
+/* ============ ACADEMIA ============ */
+.acad{padding:0 0 clamp(70px,9vw,120px)}
+.acad-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.acad-card{border-radius:20px;padding:clamp(26px,3.5vw,46px);display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+.acad-course{background:var(--verde);color:#FBF3E4}
+.acad-course h3{font-size:clamp(1.7rem,3vw,2.5rem)}
+.acad-list{list-style:none;display:grid;gap:8px;font-size:14.5px;color:#CBD8C6}
+.acad-list li::before{content:"— ";color:var(--ambar)}
+.acad-card .btn{width:fit-content;margin-top:8px}
+.acad-img{border-radius:14px;overflow:hidden;margin-top:auto;aspect-ratio:16/7}
+.acad-img img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+.acad-book{background:var(--papel);border:1.5px solid var(--tinta)}
+.acad-book h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-style:italic}
+.acad-book p{color:var(--tinta2);font-size:15px}
+.book-price{display:flex;align-items:center;gap:14px}
+.badge-free{background:var(--ambar);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+
+/* ============ POSTALES ============ */
+.postals{background:var(--papel);border-top:1.5px solid var(--linea);border-bottom:1.5px solid var(--linea);padding:clamp(70px,9vw,120px) 0;
+  background-image:radial-gradient(var(--linea) 1px,transparent 1px);background-size:26px 26px}
+.postal-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,36px);margin-top:20px}
+.post{position:relative;width:270px;background:#FFFDF6;border:1px solid #E4D6BC;border-radius:8px;padding:52px 24px 26px;
+  box-shadow:0 18px 34px -22px rgba(36,26,17,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.post::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg);width:98px;height:26px;background:rgba(216,178,120,.5);border:1px solid rgba(0,0,0,.05)}
+.post:nth-child(1){transform:rotate(-4deg)}.post:nth-child(2){transform:rotate(3deg) translateY(22px)}
+.post:nth-child(3){transform:rotate(-2deg)}.post:nth-child(4){transform:rotate(5deg) translateY(14px)}
+.post:nth-child(5){transform:rotate(-3deg) translateY(30px)}
+.post:hover{transform:rotate(0) scale(1.05);z-index:3;box-shadow:0 30px 50px -22px rgba(36,26,17,.5)}
+.post p{font-family:var(--serif);font-style:italic;font-size:17.5px;line-height:1.45}
+.post footer{margin-top:20px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--tinta-suave);text-transform:uppercase}
+.stamp{position:absolute;top:14px;right:14px;width:42px;height:50px;border:1.5px dashed var(--tinta);display:grid;place-items:center;font-size:16px;opacity:.5;transform:rotate(4deg)}
+
+/* ============ STATS ============ */
+.stats{background:var(--tinta);color:var(--crema);overflow:hidden;position:relative}
+.stats-bg{position:absolute;inset:0;opacity:.16}
+.stats-bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+.stats-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:clamp(60px,8vw,100px) 0}
+.stat{text-align:center;border-right:1px solid rgba(244,236,221,.18)}
+.stat:last-child{border:none}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:640;color:#FBF3E4}
+.stat b sup{font-size:.5em;color:var(--ambar)}
+.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#C9B99C}
+
+/* ============ JOURNAL ============ */
+.journal{padding:clamp(70px,9vw,120px) 0}
+.j-row{display:grid;grid-template-columns:70px 1fr auto;gap:26px;align-items:center;padding:26px 10px;border-top:1.5px solid var(--linea);transition:background .3s;position:relative}
+.j-row:last-of-type{border-bottom:1.5px solid var(--linea)}
+.j-row:hover{background:var(--papel)}
+.j-idx{font-family:var(--mono);font-size:13px;color:var(--ambar)}
+.j-row h3{font-size:clamp(1.2rem,2.4vw,1.7rem);transition:transform .3s}
+.j-row:hover h3{transform:translateX(10px)}
+.j-row:hover h3 em{color:var(--ambar)}
+.j-row h3 em{font-style:italic;transition:color .3s}
+.j-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave);margin-top:6px}
+.j-arrow{font-family:var(--serif);font-size:26px;opacity:0;transform:translateX(-8px);transition:all .3s}
+.j-row:hover .j-arrow{opacity:1;transform:none}
+
+/* ============ NEWSLETTER ============ */
+.news{background:var(--verde-d);color:#FBF3E4;padding:clamp(70px,9vw,110px) 0}
+.news-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,5vw,70px);align-items:center}
+.news h2{font-size:clamp(1.9rem,4vw,3.1rem);margin:16px 0 14px}
+.news h2 em{font-style:italic;color:#E8B48A}
+.news p{color:#CBD8C6;max-width:480px}
+.nl-form{display:flex;gap:0;max-width:480px;margin-top:28px;border:1.5px solid rgba(251,243,228,.4);border-radius:999px;padding:6px;background:rgba(0,0,0,.18)}
+.nl-form input{flex:1;background:transparent;border:none;outline:none;color:#FBF3E4;font-family:var(--sans);font-size:15px;padding:0 20px;min-width:0}
+.nl-form input::placeholder{color:#93a594}
+.nl-form button{border:none;background:var(--ambar);color:#fff;border-radius:999px;padding:14px 26px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:background .25s;flex:none}
+.nl-form button:hover{background:var(--ambar-d)}
+.nl-ok{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:21px;color:#E8B48A}
+.nl-small{margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#93a594;text-transform:uppercase}
+.guide{width:min(230px,40vw);transform:rotate(4deg);border:1.5px solid rgba(251,243,228,.35);border-radius:10px;padding:8px;background:rgba(0,0,0,.2);transition:transform .5s}
+.guide:hover{transform:rotate(0)}
+.guide img{border-radius:6px}
+.guide figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:10px 6px 4px;color:#C9B99C;text-align:center}
+
+/* ============ FAQ ============ */
+.faq{padding:clamp(70px,9vw,120px) 0}
+.faq-list{max-width:780px}
+.faq-item{border-top:1.5px solid var(--linea)}
+.faq-item:last-child{border-bottom:1.5px solid var(--linea)}
+.faq-q{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 6px;text-align:left;font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.35rem);font-weight:600;color:var(--tinta)}
+.faq-q .plus{font-family:var(--mono);font-size:22px;color:var(--ambar);transition:transform .35s;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 6px 26px;color:var(--tinta2);max-width:640px}
+
+/* ============ FINAL CTA ============ */
+.final{background:var(--tinta);color:var(--crema);padding:clamp(80px,10vw,140px) 0;text-align:left}
+.final h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:760px}
+.final h2 em{font-style:italic;color:var(--ambar)}
+.final-row{display:flex;align-items:center;gap:30px;margin-top:40px;flex-wrap:wrap}
+.final .mono-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9d8d72}
+
+/* ============ FOOTER ============ */
+footer.site{background:#1A120B;color:#C9B99C;padding:70px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px;border-bottom:1px solid rgba(244,236,221,.12)}
+.foot-grid h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#E8B48A;margin-bottom:18px}
+.foot-grid a{display:block;padding:5px 0;font-size:14.5px;color:#C9B99C;transition:color .2s}
+.foot-grid a:hover{color:#FBF3E4}
+.foot-brand p{font-size:14.5px;max-width:280px;margin-top:14px}
+.giant{font-family:var(--serif);font-weight:640;font-size:clamp(4rem,15vw,12.5rem);line-height:.95;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(244,236,221,.28);user-select:none;margin:50px 0 30px;letter-spacing:-.02em}
+.giant em{font-style:italic;-webkit-text-stroke:0;color:var(--ambar)}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7d6f5b}
+
+/* ============ TOAST ============ */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--tinta);color:var(--crema);padding:16px 26px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);z-index:200;transition:transform .45s cubic-bezier(.2,.7,.2,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1020px){
+  .hero-grid,.plans-grid,.gear-grid,.calc-grid,.acad-grid,.news-grid{grid-template-columns:1fr}
+  .summary,.gear-sticky{position:static}
+  .lots{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:44px}
+  .stat:nth-child(2){border:none}
+  .feat{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .step:nth-child(2),.step:nth-child(3){transform:none}
+  .hero-visual{margin-top:20px}
+  .guide{display:none}
+}
+@media (max-width:680px){
+  .nav-links{display:none}
+  .lots{grid-template-columns:1fr}
+  .sec-note{text-align:left}
+  .j-row{grid-template-columns:40px 1fr auto;gap:14px}
+  .prod{grid-template-columns:64px 1fr}
+  .prod img{width:64px;height:64px}
+  .prod-right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .mq{animation:none;flex-wrap:wrap}
+  .hline > span{transform:none;animation:none}
+  .rv{opacity:1;transform:none}
+  .bag-img img,.acad-img img,.stats-bg img{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- TICKER -->
+<div class="tick-top" aria-hidden="true">
+  <div class="mq">
+    <span>Tostamos cada lunes <i>✺</i> Envío península 24/48 h <i>✺</i> Lote 084 · Huila ya en barra <i>✺</i> Sin permanencia, pausa cuando quieras <i>✺</i> 23 fincas aliadas en 7 países <i>✺</i>&nbsp;</span>
+    <span>Tostamos cada lunes <i>✺</i> Envío península 24/48 h <i>✺</i> Lote 084 · Huila ya en barra <i>✺</i> Sin permanencia, pausa cuando quieras <i>✺</i> 23 fincas aliadas en 7 países <i>✺</i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top">TUESTA<em>·</em></a>
+    <nav class="nav-links">
+      <a href="#cafes">Cafés</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#planes">Planes</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#academia">Academia</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn">Cesta <span class="cart-badge" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker hero-kicker"><span id="scrKicker" data-text="TEMPORADA 2026 · LOTE 084 EN BARRA">TEMPORADA 2026 · LOTE 084 EN BARRA</span></p>
+      <h1>
+        <span class="hline"><span style="--d:.05s">Café de finca,</span></span>
+        <span class="hline"><span style="--d:.18s">tostado el <em>lunes</em>,</span></span>
+        <span class="hline"><span style="--d:.31s">en tu taza el martes.</span></span>
+      </h1>
+      <p class="hero-sub">Club de café de especialidad en grano. Lotes de temporada con trazabilidad completa, tueste semanal en tandas pequeñas y entrega en 24–48 h. Sin permanencia.</p>
+      <div class="hero-ctas">
+        <a href="#planes" class="btn btn-solid">Empezar suscripción</a>
+        <a href="#cafes" class="btn btn-ghost">Cafés de la semana ↘</a>
+      </div>
+      <div class="hero-data rv" style="--d:.4s">
+        <div><b>87,2</b><span>SCA promedio</span></div>
+        <div><b>23</b><span>fincas aliadas</span></div>
+        <div><b>24 h</b><span>del tueste al envío</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual rv" style="--d:.25s">
+      <div class="rotor" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+          <text><textPath href="#circ">CAFÉ DE ESPECIALIDAD · TUESTE SEMANAL · ENVÍO 24H ·</textPath></text>
+          <circle cx="60" cy="60" r="6" fill="#C1521E"/>
+        </svg>
+      </div>
+      <div class="bag">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="bag-top"><b>TUESTA·</b><span>LOTE 084</span></div>
+        <div class="bag-img"><img src="https://picsum.photos/seed/colombia-coffee-farm/640/420" alt="Finca de café en Huila, Colombia"></div>
+        <h3 class="bag-name">El Paraíso</h3>
+        <p class="bag-sub">Huila, Colombia · Caturra · Washed</p>
+        <ul class="bag-specs">
+          <li><span>ALTITUD</span><b>1.850 m</b></li>
+          <li><span>TUESTE</span><b>Medio</b></li>
+          <li><span>NOTAS</span><b>Cacao · Panela · Naranja</b></li>
+        </ul>
+        <div class="bag-foot">
+          <div class="score">87,5<small>SCA</small></div>
+          <div class="barcode" aria-hidden="true"></div>
+          <span class="mono wt">250 g</span>
+        </div>
+      </div>
+      <div class="cup" aria-hidden="true">
+        <svg width="52" height="52" viewBox="0 0 48 48">
+          <path class="st" d="M19 20c1.6-2.2 1.6-4.2 0-6.4"/>
+          <path class="st" d="M24 18c1.6-2.2 1.6-4.2 0-6.4"/>
+          <path class="st" d="M29 20c1.6-2.2 1.6-4.2 0-6.4"/>
+          <path fill="#E8D9BF" d="M13 25h20v8a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6z"/>
+          <path stroke="#E8D9BF" stroke-width="2.4" fill="none" d="M33 27h2.5a4 4 0 0 1 0 8H33"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE DIVIDER -->
+<div class="div-marq" aria-hidden="true">
+  <div class="mq">
+    <span>Tueste semanal <i>✺</i> <em>87,2 SCA</em> <i>✺</i> Envío 24 h <i>✺</i> <em>Sin permanencia</em> <i>✺</i> Huila · Cajamarca · Chiapas · Kirinyaga <i>✺</i>&nbsp;</span>
+    <span>Tueste semanal <i>✺</i> <em>87,2 SCA</em> <i>✺</i> Envío 24 h <i>✺</i> <em>Sin permanencia</em> <i>✺</i> Huila · Cajamarca · Chiapas · Kirinyaga <i>✺</i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- CAFÉS -->
+<section class="lineup" id="cafes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(01) — EN BARRA AHORA</span>
+        <h2>Los cafés de esta semana</h2></div>
+      <p class="sec-note">Cada lote se cata, se puntúa y se tuesta con un perfil propio. Cuando se acaba, se acaba.</p>
+    </div>
+
+    <article class="feat rv">
+      <div class="feat-img">
+        <img src="https://picsum.photos/seed/huila-coffee-lot/900/620" alt="Lote El Paraíso, Huila">
+        <span class="tag">✦ LOTE DE LA SEMANA</span>
+      </div>
+      <div class="feat-body">
+        <span class="proc washed">Washed</span>
+        <h3>Lote 084 — <em>El Paraíso</em></h3>
+        <div class="spec-row">
+          <div><span>ORIGEN</span><b>Huila, Colombia</b></div>
+          <div><span>ALTITUD</span><b>1.850 m</b></div>
+          <div><span>PRODUCTOR</span><b>F. Rojas</b></div>
+          <div><span>SCORE</span><b>87,5 SCA</b></div>
+        </div>
+        <div class="notes"><span class="note-chip">cacao</span><span class="note-chip">panela</span><span class="note-chip">naranja dulce</span><span class="note-chip">cuerpo sedoso</span></div>
+        <p style="color:var(--tinta2);font-size:15px">Un washed clásico de altura: dulce, limpio y perfecto para filtro y espresso por igual. El favorito de la barra esta semana.</p>
+        <div class="feat-buy">
+          <div class="price">13,90 € <small>/ 250 g</small></div>
+          <button class="btn btn-solid add" data-name="Lote 084 · El Paraíso">Añadir al carrito</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="lots">
+      <article class="lot rv" style="--d:.05s">
+        <div class="lot-img"><img src="https://picsum.photos/seed/cajamarca-peru-coffee/620/460" alt="Lote La Esperanza, Perú"><span class="proc honey">Honey</span></div>
+        <div class="lot-body">
+          <span class="lot-code">LOTE 081 · 86,0 SCA</span>
+          <h3>La Esperanza</h3>
+          <p class="lot-meta">Cajamarca, Perú · 1.900 m · Bourbon</p>
+          <div class="notes"><span class="note-chip">frutas rojas</span><span class="note-chip">miel</span></div>
+          <div class="lot-foot"><span class="price">12,90 €</span><button class="add-btn add" data-name="Lote 081 · La Esperanza">+ Añadir</button></div>
+        </div>
+      </article>
+      <article class="lot rv" style="--d:.15s">
+        <div class="lot-img"><img src="https://picsum.photos/seed/chiapas-mexico-coffee/620/460" alt="Lote Santa Rita, México"><span class="proc natural">Natural</span></div>
+        <div class="lot-body">
+          <span class="lot-code">LOTE 079 · 85,5 SCA</span>
+          <h3>Santa Rita</h3>
+          <p class="lot-meta">Chiapas, México · 1.600 m · Typica</p>
+          <div class="notes"><span class="note-chip">arándano</span><span class="note-chip">cacao</span></div>
+          <div class="lot-foot"><span class="price">12,50 €</span><button class="add-btn add" data-name="Lote 079 · Santa Rita">+ Añadir</button></div>
+        </div>
+      </article>
+      <article class="lot rv" style="--d:.25s">
+        <div class="lot-img"><img src="https://picsum.photos/seed/kenya-kirinyaga-coffee/620/460" alt="Lote Kiamugumo, Kenia"><span class="proc washed">Washed</span></div>
+        <div class="lot-body">
+          <span class="lot-code">LOTE 086 · 88,5 SCA</span>
+          <h3>Kiamugumo AB</h3>
+          <p class="lot-meta">Kirinyaga, Kenia · 1.750 m · SL28</p>
+          <div class="notes"><span class="note-chip">grosella</span><span class="note-chip">pomelo</span></div>
+          <div class="lot-foot"><span class="price">15,90 €</span><button class="add-btn add" data-name="Lote 086 · Kiamugumo">+ Añadir</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calc" id="calculadora">
+  <div class="wrap">
+    <p class="kicker rv">(02) — HERRAMIENTA DE BARRA</p>
+    <div class="calc-grid">
+      <div class="rv">
+        <h2>Calcula tu receta<br>en 5 segundos</h2>
+        <div class="mtd-row" id="mtdRow">
+          <button class="mtd is-on" data-m="v60">V60</button>
+          <button class="mtd" data-m="chemex">Chemex</button>
+          <button class="mtd" data-m="prensa">Prensa</button>
+          <button class="mtd" data-m="aero">AeroPress</button>
+          <button class="mtd" data-m="espresso">Espresso</button>
+          <button class="mtd" data-m="cold">Cold Brew</button>
+        </div>
+        <div class="grams-block">
+          <label for="grams"><span>Cantidad de café</span><span id="gLabel">filtro</span></label>
+          <output id="gOut">20 <small>g</small></output>
+          <input type="range" id="grams" min="10" max="60" value="20" step="1" aria-label="Gramos de café">
+          <div class="range-lbls"><span id="gMin">10 g</span><span id="gMax">60 g</span></div>
+        </div>
+        <p class="calc-tip">Regla de oro: agua a 90–96 °C, café recién molido y una balanza. El resto es paciencia y un buen lote.</p>
+      </div>
+      <div class="calc-out rv" style="--d:.15s">
+        <h3>Receta sugerida</h3>
+        <div class="out-grid">
+          <div class="out-cell wide"><span>Agua</span><b id="wOut">320 g</b><div class="fill"><i id="wFill"></i></div></div>
+          <div class="out-cell"><span>Ratio</span><b id="rOut">1:16</b></div>
+          <div class="out-cell"><span>Temperatura</span><b id="tOut">92 °C</b></div>
+          <div class="out-cell"><span>Molienda</span><b id="grOut">Media-fina</b></div>
+          <div class="out-cell"><span>Tiempo</span><b id="tmOut">2:45</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="steps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(03) — EL RITUAL</span>
+        <h2>Del tostador a tu cocina</h2></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step rv" style="--d:.05s">
+        <div class="step-num">01</div>
+        <h3>Eliges tu plan</h3>
+        <p>Tamaño, molienda y frecuencia. Puedes cambiar de lote, pausar o cancelar desde tu área cuando quieras, sin llamadas ni dramas.</p>
+        <span class="mono-tag">Sin permanencia</span>
+      </div>
+      <div class="step rv" style="--d:.15s">
+        <div class="step-num">02</div>
+        <h3>Tostamos el lunes</h3>
+        <p>Tandas pequeñas, perfil de tueste por lote y control de color. Tu café se envasa el mismo día en bolsa con válvula desgasificadora.</p>
+        <img src="https://picsum.photos/seed/coffee-roaster-drum/520/340" alt="Tostadora de café en funcionamiento">
+      </div>
+      <div class="step rv" style="--d:.25s">
+        <div class="step-num">03</div>
+        <h3>En tu puerta el martes</h3>
+        <p>Envío en 24–48 h con la receta de extracción del lote y una nota del tostador. El punto óptimo de consumo: entre el día 4 y el 21.</p>
+        <span class="mono-tag">Envío 24/48 h</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="plans" id="planes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(04) — SUSCRIPCIÓN</span>
+        <h2>Configura tu club</h2></div>
+      <p class="sec-note">Cada envío incluye café recién tostado, receta impresa y acceso a la Academia con descuento.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="rv">
+        <div class="opt-group">
+          <p>Tamaño del envío</p>
+          <div class="opt-row" id="sizeRow">
+            <button class="opt" data-size="250"><b>250 g</b><span>≈ 16 tazas · 12,90 €</span></button>
+            <button class="opt is-on" data-size="500"><b>500 g</b><span>≈ 33 tazas · 23,90 €</span></button>
+            <button class="opt" data-size="1000"><b>1 kg</b><span>≈ 66 tazas · 42,90 €</span></button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <p>Frecuencia</p>
+          <div class="opt-row" id="freqRow">
+            <button class="opt" data-freq="mensual"><b>Mensual</b><span>1 envío / mes</span></button>
+            <button class="opt is-on" data-freq="quincenal"><b>Cada 2 semanas</b><span>el más elegido<span class="save-badge">−5%</span></span></button>
+            <button class="opt" data-freq="semanal"><b>Semanal</b><span>para muy cafeteros<span class="save-badge">−10%</span></span></button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <p>Molienda</p>
+          <div class="opt-row" id="grindRow">
+            <button class="opt is-on" data-grind="En grano"><b>En grano</b><span>lo recomendamos</span></button>
+            <button class="opt" data-grind="Molido filtro"><b>Molido filtro</b><span>V60 · Chemex</span></button>
+            <button class="opt" data-grind="Molido espresso"><b>Molido espresso</b><span>máquina / italiana</span></button>
+          </div>
+        </div>
+      </div>
+      <aside class="summary rv" style="--d:.15s">
+        <p class="mono-h"><span>Tu suscripción</span><span>✦</span></p>
+        <div class="sum-rows">
+          <div><span>Formato</span><b id="sumSize">500 g</b></div>
+          <div><span>Frecuencia</span><b id="sumFreq">Cada 2 semanas</b></div>
+          <div><span>Molienda</span><b id="sumGrind">En grano</b></div>
+          <div><span>Lote</span><b>Selección del tostador</b></div>
+        </div>
+        <div class="sum-price"><b id="sumPrice">22,71 €</b><s id="sumOld">23,90 €</s></div>
+        <p class="per-envio">por envío · IVA incluido · envío gratis</p>
+        <p class="per-cup" id="sumCup">≈ 0,69 € por taza</p>
+        <button class="btn btn-solid" id="planCta">Empezar mi suscripción →</button>
+        <p class="sum-foot">Pausa o cancela en 1 clic · Primer envío con regalo</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="gear" id="equipo">
+  <div class="wrap gear-grid">
+    <div class="gear-sticky rv">
+      <p class="kicker">(05) — LA TIENDA</p>
+      <h2>El equipo que usamos en la barra</h2>
+      <p>Nada de gadgets innecesarios: solo las herramientas que de verdad cambian tu taza, probadas durante meses por nuestro equipo.</p>
+      <div class="kit">
+        <h4>Kit de inicio completo</h4>
+        <div class="price">169 €<s>199 €</s></div>
+        <p class="mono" style="font-size:11px;color:var(--tinta-suave);letter-spacing:.08em">LOS 5 IMPRESCINDIBLES · AHORRA 30 €</p>
+        <button class="btn btn-solid add" data-name="Kit de inicio completo">Añadir kit</button>
+      </div>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <div class="prod"><img src="https://picsum.photos/seed/manual-coffee-grinder/240/240" alt="Molinillo manual">
+        <div><h4>Molinillo manual “Campos”</h4><p>MUELAS CÓNICAS DE ACERO · 40 CLICS</p></div>
+        <div class="prod-right"><b>89 €</b><button class="add-btn add" data-name="Molinillo Campos">+ Añadir</button></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/coffee-scale-timer/240/240" alt="Balanza con temporizador">
+        <div><h4>Balanza con temporizador</h4><p>PRECISIÓN 0,1 g · CARGA USB-C</p></div>
+        <div class="prod-right"><b>34 €</b><button class="add-btn add" data-name="Balanza con temporizador">+ Añadir</button></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/ceramic-v60-dripper/240/240" alt="Dripper V60 cerámico">
+        <div><h4>Dripper V60 · cerámica</h4><p>TAMAÑO 02 · RETENCIÓN DE CALOR</p></div>
+        <div class="prod-right"><b>26 €</b><button class="add-btn add" data-name="Dripper V60">+ Añadir</button></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/gooseneck-kettle/240/240" alt="Hervidor cuello de cisne">
+        <div><h4>Hervidor cuello de cisne</h4><p>0,8 L · TERMÓMETRO INTEGRADO</p></div>
+        <div class="prod-right"><b>54 €</b><button class="add-btn add" data-name="Hervidor cuello de cisne">+ Añadir</button></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/v60-paper-filters/240/240" alt="Filtros de papel">
+        <div><h4>Filtros V60 ×100</h4><p>PAPEL SIN BLANQUEAR</p></div>
+        <div class="prod-right"><b>9 €</b><button class="add-btn add" data-name="Filtros V60 x100">+ Añadir</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMIA -->
+<section class="acad" id="academia">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(06) — APRENDE</span>
+        <h2>Academia Tuesta</h2></div>
+      <p class="sec-note">Formación práctica para pasar del “café normal” al “¿dónde compraste esto?”.</p>
+    </div>
+    <div class="acad-grid">
+      <div class="acad-card acad-course rv">
+        <p class="kicker" style="color:#E8B48A">CURSO ONLINE</p>
+        <h3>Barista en Casa, de cero a ritual</h3>
+        <ul class="acad-list">
+          <li>42 lecciones en vídeo, paso a paso</li>
+          <li>Módulos de V60, prensa, italiana y espresso</li>
+          <li>Recetario descargable + resolución de errores</li>
+          <li>Acceso de por vida y actualizaciones</li>
+        </ul>
+        <div class="book-price"><div class="price" style="color:#FBF3E4">59 €</div><span class="badge-free">−30% para suscriptores</span></div>
+        <button class="btn btn-cream add" data-name="Curso Barista en Casa">Añadir curso</button>
+        <div class="acad-img"><img src="https://picsum.photos/seed/barista-home-course/900/380" alt="Preparación de café en casa"></div>
+      </div>
+      <div class="acad-card acad-book rv" style="--d:.15s">
+        <p class="kicker">EBOOK · PDF</p>
+        <h3>Recetas de Extracción, Vol. 1</h3>
+        <p>34 páginas con 12 recetas comentadas, tabla de molienda, guía de agua y la libreta de cata que usamos en el laboratorio.</p>
+        <div class="book-price"><div class="price">12 €</div><span class="badge-free">Gratis con plan anual</span></div>
+        <button class="btn btn-ghost" id="ebookBtn">Descargar muestra gratis</button>
+        <p class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--tinta-suave);margin-top:auto;text-transform:uppercase">+2.300 descargas · 4,9/5</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTALES -->
+<section class="postals">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(07) — CORREO DEL CLUB</span>
+        <h2>Postales de suscriptores</h2></div>
+    </div>
+    <div class="postal-wall rv">
+      <article class="post"><span class="stamp">☕</span>
+        <p>“El lote 084 me hizo dejar las cápsulas para siempre. No hay vuelta atrás.”</p>
+        <footer><span>Marta G.</span><span>Sevilla · Nº 014</span></footer></article>
+      <article class="post"><span class="stamp">✦</span>
+        <p>“Llega el lunes y huelo el paquete antes de abrirlo. Ya es un ritual.”</p>
+        <footer><span>Íñigo R.</span><span>Bilbao · Nº 007</span></footer></article>
+      <article class="post"><span class="stamp">☕</span>
+        <p>“Con la guía de extracción pasé de café ‘normal’ a café wow.”</p>
+        <footer><span>Paola M.</span><span>Valencia · Nº 021</span></footer></article>
+      <article class="post"><span class="stamp">✦</span>
+        <p>“Suscribí a mi madre por su cumpleaños. Ahora me reclama el molinillo.”</p>
+        <footer><span>Diego F.</span><span>Madrid · Nº 033</span></footer></article>
+      <article class="post"><span class="stamp">☕</span>
+        <p>“El Kenia sabe a arándanos de verdad. Todavía no me lo creo.”</p>
+        <footer><span>Lucía T.</span><span>Granada · Nº 019</span></footer></article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-bg" aria-hidden="true"><img src="https://picsum.photos/seed/dark-roastery-interior/1600/700" alt=""></div>
+  <div class="wrap stats-grid">
+    <div class="stat rv"><b data-count="12480">0</b><span>kg tostados en 2026</span></div>
+    <div class="stat rv" style="--d:.1s"><b data-count="4860">0</b><span>suscriptores activos</span></div>
+    <div class="stat rv" style="--d:.2s"><b data-count="23">0</b><span>fincas en 7 países</span></div>
+    <div class="stat rv" style="--d:.3s"><b><span data-count="87.2" data-dec="1">0</span><sup>SCA</sup></b><span>score promedio</span></div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" id="journal">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(08) — JOURNAL</span>
+        <h2>Notas de la barra</h2></div>
+      <a href="#" class="btn btn-ghost" id="journalAll">Ver todo el journal</a>
+    </div>
+    <a class="j-row rv" href="#">
+      <span class="j-idx">001</span>
+      <div><h3>Por qué tu café sabe <em>amargo</em> (y cómo arreglarlo en 3 ajustes)</h3>
+        <p class="j-meta">EXTRACCIÓN · 6 MIN · AGO 2026</p></div>
+      <span class="j-arrow">→</span>
+    </a>
+    <a class="j-row rv" style="--d:.08s" href="#">
+      <span class="j-idx">002</span>
+      <div><h3>Natural, honey, washed: <em>qué cambia</em> realmente en tu taza</h3>
+        <p class="j-meta">PROCESOS · 5 MIN · JUL 2026</p></div>
+      <span class="j-arrow">→</span>
+    </a>
+    <a class="j-row rv" style="--d:.16s" href="#">
+      <span class="j-idx">003</span>
+      <div><h3>El agua: el <em>98 %</em> de tu taza que nadie está cuidando</h3>
+        <p class="j-meta">RECETAS · 4 MIN · JUL 2026</p></div>
+      <span class="j-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news">
+  <div class="wrap news-grid">
+    <div class="rv">
+      <p class="kicker" style="color:#E8B48A">LEAD MAGNET · GRATIS</p>
+      <h2>La guía del barista en casa, <em>gratis</em> en tu correo</h2>
+      <p>34 páginas, 12 recetas paso a paso, tabla de molienda y los errores que todos cometemos el primer mes. Además, un café de la barra al mes sorteado entre suscriptores.</p>
+      <div id="nlWrap">
+        <form class="nl-form" id="nlForm" novalidate>
+          <input type="email" id="nlEmail" placeholder="tu@correo.com" aria-label="Tu correo electrónico" required>
+          <button type="submit">Quiero la guía</button>
+        </form>
+        <p class="nl-small">Cero spam · 1 correo a la semana · baja en 1 clic</p>
+      </div>
+    </div>
+    <figure class="guide rv" style="--d:.2s">
+      <img src="https://picsum.photos/seed/barista-guide-pdf/460/580" alt="Portada de la guía del barista en casa">
+      <figcaption>PDF · 34 PÁGS · V2.3</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="idx">(09) — DUDAS</span>
+        <h2>Preguntas frecuentes</h2></div>
+    </div>
+    <div class="faq-list rv">
+      <div class="faq-item"><button class="faq-q">¿Cuándo tostáis y cuándo recibo mi café?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>Tostamos todos los lunes en tandas pequeñas y despachamos el mismo día. Recibirás tu pedido en 24–48 h en España península y en 48–72 h en Baleares, Canarias y Portugal.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Puedo pausar o cancelar mi suscripción?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>Sí, desde tu área de cliente en dos clics y sin permanencia. Puedes pausar por vacaciones, cambiar la frecuencia o cancelar cuando quieras. Sin correos de retención ni letra pequeña.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Mejor en grano o molido?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>Siempre recomendamos en grano: el café molido pierde aromas en minutos. Pero si aún no tienes molinillo, molemos al momento con el ajuste exacto para tu método (filtro, espresso o italiana).</p></div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Qué pasa si un café no me gusta?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>Te lo cambiamos por otro lote de la barra o te descontamos el importe del siguiente envío. Queremos que cada taza te apetezca, no que acumules bolsas en la despensa.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Cómo elijo los cafés de cada envío?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>Puedes dejarlo en manos del tostador (modo “sorpréndeme”, el favorito del club) o elegir tus lotes de la barra cada ciclo. En ambos casos incluimos la receta impresa y notas de cata.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q">¿Tenéis tarjetas regalo?<span class="plus">+</span></button>
+        <div class="faq-a"><div><p>Sí: 1, 3 o 6 meses de club, con caja de bienvenida y el primer lote de la barra. Es el regalo que convierte a cualquiera en persona que dice “huele a café recién tostado”.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Tu mejor taza<br>empieza el <em>lunes</em>.</h2>
+    <div class="final-row rv" style="--d:.15s">
+      <a href="#planes" class="btn btn-solid">Empezar suscripción →</a>
+      <span class="mono-note">Sin permanencia · Envío gratis · Pausa cuando quieras</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" style="color:#FBF3E4">TUESTA<em>·</em></a>
+        <p>Café de especialidad con trazabilidad de finca, tostado cada semana en tandas pequeñas desde 2022.</p>
+      </div>
+      <div><h5>Club</h5><a href="#planes">Suscripción</a><a href="#cafes">Cafés de la semana</a><a href="#equipo">Equipo</a><a href="#academia">Academia</a></div>
+      <div><h5>Ayuda</h5><a href="#faq">Preguntas frecuentes</a><a href="#">Envíos y devoluciones</a><a href="#">Tarjetas regalo</a><a href="#">Mayoristas / Horeca</a></div>
+      <div><h5>Contacto</h5><a href="mailto:hola@tuesta.coffee">hola@tuesta.coffee</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Spotify · Playlist de barra</a></div>
+    </div>
+    <div class="giant" aria-hidden="true">TUESTA<em>·</em></div>
+    <div class="foot-bottom">
+      <span>© 2026 Tuesta Club · Hecho con cafeína</span>
+      <span>Tostamos los lunes · Envíos ES + PT</span>
+      <span>Aviso legal · Privacidad · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">☕ Añadido al carrito</div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toFixed(2).replace('.',',')+' €';
+
+/* ---------- Toast + carrito ---------- */
+const toastEl=$('#toast');let toastH;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastH);toastH=setTimeout(()=>toastEl.classList.remove('show'),2600);}
+let cart=0;const badge=$('#cartCount');
+function bumpCart(n=1){cart+=n;badge.textContent=cart;badge.classList.remove('pop');void badge.offsetWidth;badge.classList.add('pop');}
+$$('.add').forEach(b=>b.addEventListener('click',()=>{bumpCart();toast('☕ «'+b.dataset.name+'» añadido a la cesta');}));
+$('#cartBtn').addEventListener('click',()=>toast(cart===0?'Tu cesta está vacía… todavía ☕':'Tienes '+cart+' artículo'+(cart>1?'s':'')+' en la cesta'));
+
+/* ---------- Header sombra ---------- */
+const hdr=$('#hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+/* ---------- Reveal on scroll ---------- */
+const rvs=$$('.rv');
+if(reduced||!('IntersectionObserver' in window)){rvs.forEach(e=>e.classList.add('in'));}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});rvs.forEach(e=>io.observe(e));}
+
+/* ---------- Scramble decode ---------- */
+const scr=$('#scrKicker');
+if(scr&&!reduced){
+  const finalTxt=scr.dataset.text,chars='·0123456789#TUÉSA%&';let f=0;
+  setTimeout(()=>{const iv=setInterval(()=>{f++;
+    scr.textContent=finalTxt.split('').map((c,i)=>i<f/2?c:(c===' '?' ':chars[Math.random()*chars.length|0])).join('');
+    if(f/2>=finalTxt.length){clearInterval(iv);scr.textContent=finalTxt;}},26);},400);
+}
+
+/* ---------- Count-up stats ---------- */
+function countUp(el){const target=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0);
+  if(reduced){el.textContent=dec?target.toFixed(dec).replace('.',','):Math.round(target).toLocaleString('es-ES');return;}
+  const t0=performance.now(),dur=1500;
+  (function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=target*e;
+    el.textContent=dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('es-ES');
+    if(p<1)requestAnimationFrame(step);})(t0);}
+const nums=$$('[data-count]');
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);io2.unobserve(e.target);}}),{threshold:.5});nums.forEach(n=>io2.observe(n));}
+else nums.forEach(countUp);
+
+/* ---------- Calculadora ---------- */
+const METHODS={
+  v60:{ratio:16,temp:'92 °C',grind:'Media-fina',time:'2:45',min:10,max:60,def:20,lbl:'filtro'},
+  chemex:{ratio:15,temp:'94 °C',grind:'Media-gruesa',time:'4:00',min:15,max:60,def:30,lbl:'filtro'},
+  prensa:{ratio:14,temp:'95 °C',grind:'Gruesa',time:'4:00',min:15,max:60,def:30,lbl:'prensa'},
+  aero:{ratio:15,temp:'88 °C',grind:'Media',time:'1:30',min:10,max:30,def:15,lbl:'aero'},
+  espresso:{ratio:2,temp:'93 °C',grind:'Fina',time:'0:28',min:14,max:22,def:18,lbl:'espresso'},
+  cold:{ratio:8,temp:'Fría',grind:'Muy gruesa',time:'16 h',min:40,max:120,def:80,lbl:'cold brew'}};
+let curM='v60';const grams=$('#grams');
+function pulse(el){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');}
+function calc(){const m=METHODS[curM],g=+grams.value,water=Math.round(g*m.ratio);
+  $('#gOut').innerHTML=g+' <small>g</small>';
+  const set=(id,v)=>{const el=$(id);el.textContent=v;pulse(el);};
+  set('#wOut',water+' g');set('#rOut','1:'+m.ratio);set('#tOut',m.temp);set('#grOut',m.grind);set('#tmOut',m.time);
+  $('#wFill').style.width=Math.min(100,water/960*100)+'%';}
+$$('.mtd').forEach(b=>b.addEventListener('click',()=>{
+  $$('.mtd').forEach(x=>x.classList.remove('is-on'));b.classList.add('is-on');
+  curM=b.dataset.m;const m=METHODS[curM];
+  grams.min=m.min;grams.max=m.max;grams.value=m.def;
+  $('#gMin').textContent=m.min+' g';$('#gMax').textContent=m.max+' g';$('#gLabel').textContent=m.lbl;calc();}));
+grams.addEventListener('input',calc);calc();
+
+/* ---------- Configurador de plan ---------- */
+const SIZES={'250':{p:12.90,c:16,l:'250 g'},'500':{p:23.90,c:33,l:'500 g'},'1000':{p:42.90,c:66,l:'1 kg'}};
+const FREQS={'mensual':{m:1,l:'Mensual'},'quincenal':{m:.95,l:'Cada 2 semanas'},'semanal':{m:.90,l:'Semanal'}};
+const plan={size:'500',freq:'quincenal',grind:'En grano'};
+function renderPlan(){const s=SIZES[plan.size],f=FREQS[plan.freq],price=s.p*f.m;
+  $('#sumSize').textContent=s.l;$('#sumFreq').textContent=f.l;$('#sumGrind').textContent=plan.grind;
+  $('#sumPrice').textContent=fmt(price);
+  const old=$('#sumOld');old.style.display=f.m<1?'inline':'none';old.textContent=fmt(s.p);
+  $('#sumCup').textContent='≈ '+(price/s.c).toFixed(2).replace('.',',')+' € por taza';}
+function wire(rowId,attr,key){$('#'+rowId).addEventListener('click',e=>{const b=e.target.closest('[data-'+attr+']');if(!b)return;
+  plan[key]=b.dataset[attr];$$('#'+rowId+' .opt').forEach(o=>o.classList.toggle('is-on',o===b));renderPlan();});}
+wire('sizeRow','size','size');wire('freqRow','freq','freq');wire('grindRow','grind','grind');
+renderPlan();
+$('#planCta').addEventListener('click',()=>{bumpCart();toast('🎉 ¡Suscripción iniciada! Tu primer tueste sale el lunes');});
+
+/* ---------- Ebook ---------- */
+$('#ebookBtn').addEventListener('click',()=>toast('📖 Muestra enviada — revisa tu correo'));
+$('#journalAll').addEventListener('click',e=>{e.preventDefault();toast('✍️ El journal completo llega muy pronto');});
+
+/* ---------- FAQ ---------- */
+$$('.faq-q').forEach(q=>q.addEventListener('click',()=>{
+  const item=q.parentElement,open=item.classList.contains('open');
+  $$('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');}));
+
+/* ---------- Newsletter ---------- */
+$('#nlForm').addEventListener('submit',e=>{e.preventDefault();
+  const v=$('#nlEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){toast('✋ Ese correo no parece válido');$('#nlEmail').focus();return;}
+  $('#nlWrap').innerHTML='<p class="nl-ok">✓ ¡Hecho! Revisa tu correo: la guía va de camino. ☕</p>';
+  toast('📬 Guía enviada a '+v);});
+})();
+</script>
+</body>
+</html>
